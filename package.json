@@ -1,0 +1,43 @@
+{
+  "name": "@risobuddy/store-connector",
+  "version": "0.1.0",
+  "description": "Adds the RisoBuddy store contract routes to a Node.js store, so the RisoBuddy chatbot can search products and take cash-on-delivery orders.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./signing-vectors.json": "./dist/testing/signing-vectors.json"
+  },
+  "bin": {
+    "risobuddy-contract-test": "./dist/testing/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/testing/signing-vectors.json dist/testing/",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "example": "node example/server.ts",
+    "contract-test": "node src/testing/cli.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"example/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"example/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "prettier": "^3.9.9",
+    "typescript": "^6.0.3"
+  }
+}

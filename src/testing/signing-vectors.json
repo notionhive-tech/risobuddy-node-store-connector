@@ -1,0 +1,49 @@
+{
+  "description": "Signing test values for the RisoBuddy store contract, computed independently with Python's hashlib and hmac. Connectors in any language should produce exactly these signatures.",
+  "vectors": [
+    {
+      "name": "GET without a body",
+      "secret": "secret",
+      "timestamp": 1700000000,
+      "method": "GET",
+      "path": "/risobuddy/v1/health",
+      "body": "",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signedString": "v1\n1700000000\nGET\n/risobuddy/v1/health\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "v1=229ac8fbb3cae29defd5ad42e6bea39b675eb456ae90dd8130bd1fa599c250b9"
+    },
+    {
+      "name": "POST with a JSON body",
+      "secret": "secret",
+      "timestamp": 1700000000,
+      "method": "POST",
+      "path": "/risobuddy/v1/orders/quote",
+      "body": "{\"items\":[]}",
+      "bodySha256": "eef46741adfc3a9f76294d3b78f37a45f113092ac9d44ee77c7a038a88ff09a1",
+      "signedString": "v1\n1700000000\nPOST\n/risobuddy/v1/orders/quote\neef46741adfc3a9f76294d3b78f37a45f113092ac9d44ee77c7a038a88ff09a1",
+      "signature": "v1=dbd90c5f3d527366fd6439f19b1354adbda3b5426778c5ce8f1233b46be1c696"
+    },
+    {
+      "name": "Query string is signed",
+      "secret": "s3cr3t-with-symbols!$",
+      "timestamp": 1712345678,
+      "method": "GET",
+      "path": "/risobuddy/v1/products/101/similar?limit=6",
+      "body": "",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signedString": "v1\n1712345678\nGET\n/risobuddy/v1/products/101/similar?limit=6\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "v1=479f35e1b8de2c10f1761a61dae45296462719e14e7b8c1eb95806a1d567d3a8"
+    },
+    {
+      "name": "UTF-8 body (Bangla)",
+      "secret": "secret",
+      "timestamp": 1700000300,
+      "method": "POST",
+      "path": "/risobuddy/v1/products/search",
+      "body": "{\"query\":\"কালো টি-শার্ট\"}",
+      "bodySha256": "8913a2033ca6024bd578d50365db6dec60ae2b9ea077dcf30c72bccc8976c949",
+      "signedString": "v1\n1700000300\nPOST\n/risobuddy/v1/products/search\n8913a2033ca6024bd578d50365db6dec60ae2b9ea077dcf30c72bccc8976c949",
+      "signature": "v1=5779df61cbe3a63b746eb819dc9e8cbfe407ebf72d847f979132104b6e50ccd0"
+    }
+  ]
+}
