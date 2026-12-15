@@ -14,24 +14,13 @@ npm install @risobuddy/store-connector
 
 ### Before the package is on npm
 
-Build a tarball from this folder and install it in your store:
+Install a release from GitHub. Each release has the built package attached:
 
 ```sh
-# in connectors/node
-npm install
-npm pack                 # builds and writes risobuddy-store-connector-0.1.0.tgz
-
-# in your store's project
-npm install /path/to/risobuddy-store-connector-0.1.0.tgz
+npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.0/risobuddy-store-connector-0.1.0.tgz
 ```
 
-Or, once the connector has its own git repository, install it from there (the package is built on install):
-
-```sh
-npm install git+https://github.com/notionhive-tech/risobuddy-node-store-connector.git#v0.1.0
-```
-
-Commit the `.tgz` to your store's repository, or keep it where your deploy can reach it, so production installs the same file.
+Releases: https://github.com/notionhive-tech/risobuddy-node-store-connector/releases
 
 ## Set up
 
