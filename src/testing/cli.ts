@@ -4,14 +4,14 @@ import { runContractSuite, type CheckResult } from './suite.ts';
 
 // risobuddy-contract-test: checks that a store answers the RisoBuddy store contract.
 //
-//   RISOBUDDY_SECRET=... npx risobuddy-contract-test --url https://shop.example/wp-json
+//   RISOBUDDY_SECRET=... npx risobuddy-contract-test --url https://shop.example/api
 //
 // Exits with 1 when a check fails.
 
 const usage = `Usage: risobuddy-contract-test --url <address> [--create-orders] [--phone <+E.164>]
 
   --url            Where the contract routes start, without /risobuddy/v1
-                   (WooCommerce: https://shop.example/wp-json)
+                   (for example https://shop.example/api)
   --create-orders  Also place test orders, to check ordering and idempotency.
                    Only against a test store: real orders are created.
   --phone          Phone number of the test orders (default +8801700000000)

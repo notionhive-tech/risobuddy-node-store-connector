@@ -1,8 +1,8 @@
 name: Release
 
-# Pushing a tag such as v0.1.0 builds the package and attaches it to a GitHub Release, so
+# Pushing a tag such as v0.1.1 builds the package and attaches it to a GitHub Release, so
 # stores can install it without npm:
-#   npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.0/risobuddy-store-connector-0.1.0.tgz
+#   npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.1/risobuddy-store-connector-0.1.1.tgz
 on:
   push:
     tags: ['v*']

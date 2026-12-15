@@ -1,6 +1,6 @@
 {
   "name": "@risobuddy/store-connector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds the RisoBuddy store contract routes to a Node.js store, so the RisoBuddy chatbot can search products and take cash-on-delivery orders.",
   "license": "MIT",
   "type": "module",

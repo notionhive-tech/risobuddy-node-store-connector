@@ -15,14 +15,14 @@ import { check, schemas, type Schema } from '../schema.ts';
 import { sign } from '../signing.ts';
 
 // The contract test suite: checks over HTTP that a store answers the RisoBuddy store contract.
-// It works with any store, whatever its language: the Node, Laravel and WooCommerce
+// It works with any store, whatever its language: the Node and Laravel
 // connectors and stores that implement the contract themselves.
 //
 // It only reads, unless `createOrders` is set: then it places test orders (and asks the store
 // to refuse others), so run that only against a test store.
 
 export interface SuiteOptions {
-  // Where the contract's routes start, without /risobuddy/v1: https://shop.example/wp-json
+  // Where the contract's routes start, without /risobuddy/v1: https://shop.example/api
   baseUrl: string;
   secret: string;
   // Places real (test) orders to check ordering and idempotency.

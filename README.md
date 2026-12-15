@@ -17,7 +17,7 @@ npm install @risobuddy/store-connector
 Install a release from GitHub. Each release has the built package attached:
 
 ```sh
-npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.0/risobuddy-store-connector-0.1.0.tgz
+npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.1/risobuddy-store-connector-0.1.1.tgz
 ```
 
 Releases: https://github.com/notionhive-tech/risobuddy-node-store-connector/releases
@@ -169,7 +169,7 @@ The suite checks over HTTP that a store answers the contract: signatures, format
 RISOBUDDY_SECRET=... npx risobuddy-contract-test --url https://shop.example
 ```
 
-`--url` is where `/risobuddy/v1` starts (WooCommerce: `https://shop.example/wp-json`). It only reads, unless you add `--create-orders`, which places test orders to check ordering and idempotency: use it against a test store only. The suite needs at least one published product with a variant in stock.
+`--url` is where `/risobuddy/v1` starts (for example `https://shop.example/api` when the routes are mounted under `/api`). It only reads, unless you add `--create-orders`, which places test orders to check ordering and idempotency: use it against a test store only. The suite needs at least one published product with a variant in stock.
 
 It is also a function, for a store's own tests:
 

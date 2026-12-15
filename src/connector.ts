@@ -46,7 +46,7 @@ export interface ConnectorOptions {
 }
 
 // A request as any HTTP framework can give it. `url` is the path with the query string; it may
-// start with a prefix such as /api or /wp-json. Header names are lower case.
+// start with a prefix such as /api. Header names are lower case.
 export interface ConnectorRequest {
   method: string;
   url: string;
