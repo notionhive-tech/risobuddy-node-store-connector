@@ -31,13 +31,13 @@ describe('signing', () => {
     });
   }
 
-  it('verifies with either secret during a rotation, only within five minutes', () => {
+  it('verifies with the right secret, only within five minutes', () => {
     const now = 1_700_000_000;
     const request = { method: 'POST', path: '/risobuddy/v1/orders/quote', rawBody: '{"items":[]}' };
-    const signature = sign('old', now, request.method, request.path, request.rawBody);
+    const signature = sign('secret', now, request.method, request.path, request.rawBody);
     const check = (overrides: Partial<Parameters<typeof verify>[0]>) =>
       verify({
-        secrets: ['new', 'old'],
+        secret: 'secret',
         signature,
         timestamp: String(now),
         now,
@@ -46,8 +46,8 @@ describe('signing', () => {
       });
 
     assert.equal(check({}), true);
-    assert.equal(check({ secrets: ['new'] }), false);
-    assert.equal(check({ secrets: ['', 'new'] }), false);
+    assert.equal(check({ secret: 'other' }), false);
+    assert.equal(check({ secret: '' }), false);
     assert.equal(check({ rawBody: '{"items":[1]}' }), false);
     assert.equal(check({ path: '/risobuddy/v1/orders' }), false);
     assert.equal(check({ now: now + 301 }), false);

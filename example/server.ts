@@ -18,7 +18,7 @@ if (!secret) {
 }
 
 const server = createShopServer({
-  secrets: [secret, process.env.RISOBUDDY_PREVIOUS_SECRET ?? ''].filter(Boolean),
+  secret,
   publicUrl,
   stockQuantity: process.env.RISOBUDDY_STOCK_QUANTITY === 'true',
 });

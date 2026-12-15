@@ -24,8 +24,8 @@ import { SIGNATURE_HEADER, TIMESTAMP_HEADER, verify, type RawBody } from './sign
 import { CONNECTOR_NAME, CONNECTOR_VERSION } from './version.ts';
 
 export interface ConnectorOptions {
-  // The secret from the RisoBuddy dashboard. During a rotation, pass both: [new, old].
-  secret: string | readonly string[];
+  // The secret from the RisoBuddy dashboard.
+  secret: string;
   adapter: StoreAdapter;
   // Require signed requests on the public routes too (`publicProducts: false` in health).
   requireSignature?: boolean;
@@ -86,10 +86,8 @@ interface Context {
 const PROTECTED = new Set(['delivery-options', 'quote', 'order', 'order-status']);
 
 export function createConnector(options: ConnectorOptions): Connector {
-  const secrets = (typeof options.secret === 'string' ? [options.secret] : [...options.secret])
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (!secrets.length) throw new Error('RisoBuddy connector: a secret is required');
+  const secret = typeof options.secret === 'string' ? options.secret.trim() : '';
+  if (!secret) throw new Error('RisoBuddy connector: a secret is required');
   const { adapter } = options;
   for (const method of ['catalog', 'searchProducts', 'getProduct'] as const) {
     if (typeof adapter[method] !== 'function') {
@@ -353,7 +351,7 @@ export function createConnector(options: ConnectorOptions): Connector {
     const signed =
       signatureGiven &&
       verify({
-        secrets,
+        secret,
         signature: header(request.headers, SIGNATURE_HEADER.toLowerCase()),
         timestamp: header(request.headers, TIMESTAMP_HEADER.toLowerCase()),
         method: request.method,

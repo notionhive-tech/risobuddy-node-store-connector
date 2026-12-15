@@ -63,11 +63,6 @@ describe('connector', () => {
       assert.equal(response.status, 401);
     });
 
-    it('accepts the old secret during a rotation', async () => {
-      const { request } = exampleConnector({ secret: ['new-secret', SECRET] });
-      assert.equal((await request('GET', '/health')).status, 200);
-    });
-
     it('answers unknown routes and wrong methods with not_found', async () => {
       const { request } = exampleConnector();
       assert.equal((await request('GET', '/nothing')).json.error.code, 'not_found');

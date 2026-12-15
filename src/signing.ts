@@ -34,10 +34,9 @@ export function sign(
   return `v1=${mac}`;
 }
 
-// Any of the secrets (two during a rotation), a timestamp within five minutes, and a
-// constant-time comparison.
+// The right secret, a timestamp within five minutes, and a constant-time comparison.
 export function verify(options: {
-  secrets: readonly string[];
+  secret: string;
   signature: string | undefined;
   timestamp: string | undefined;
   method: string;
@@ -50,15 +49,10 @@ export function verify(options: {
   const now = options.now ?? Math.floor(Date.now() / 1000);
   if (!options.timestamp || !Number.isInteger(timestamp)) return false;
   if (Math.abs(now - timestamp) > MAX_CLOCK_SKEW_S) return false;
+  if (!options.secret) return false;
   const given = Buffer.from(options.signature ?? '');
-  let valid = false;
-  // Every secret is tried, so the time taken does not tell which one matched.
-  for (const secret of options.secrets) {
-    if (!secret) continue;
-    const expected = Buffer.from(
-      sign(secret, timestamp, options.method, options.path, options.rawBody),
-    );
-    if (given.length === expected.length && timingSafeEqual(given, expected)) valid = true;
-  }
-  return valid;
+  const expected = Buffer.from(
+    sign(options.secret, timestamp, options.method, options.path, options.rawBody),
+  );
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }

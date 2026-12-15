@@ -6,14 +6,14 @@ import { shopAdapter } from './shop-adapter.ts';
 // The example shop: a plain Node HTTP server with its own product pages, plus the RisoBuddy
 // routes added by the connector's middleware.
 export function createShopServer(options: {
-  // [current secret] or, during a rotation, [new secret, old secret].
-  secrets: string[];
+  // The secret from the RisoBuddy dashboard.
+  secret: string;
   publicUrl: string;
   stockQuantity?: boolean;
 }): Server {
   const { publicUrl } = options;
   const risobuddy = risobuddyMiddleware({
-    secret: options.secrets,
+    secret: options.secret,
     adapter: shopAdapter(publicUrl),
     platform: { name: 'example-shop', version: '1.0.0' },
     stockQuantity: options.stockQuantity ?? false,

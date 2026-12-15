@@ -62,7 +62,7 @@ export async function startExampleShop(options: { stockQuantity?: boolean } = {}
   orders.clear();
   let server: Server | undefined;
   const placeholder = 'http://127.0.0.1';
-  server = createShopServer({ secrets: [SECRET], publicUrl: placeholder, ...options });
+  server = createShopServer({ secret: SECRET, publicUrl: placeholder, ...options });
   await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
   const { port } = server.address() as AddressInfo;
   return {

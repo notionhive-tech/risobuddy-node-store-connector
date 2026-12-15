@@ -17,7 +17,7 @@ npm install @risobuddy/store-connector
 Install a release from GitHub. Each release has the built package attached:
 
 ```sh
-npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.1.1/risobuddy-store-connector-0.1.1.tgz
+npm install https://github.com/notionhive-tech/risobuddy-node-store-connector/releases/download/v0.2.0/risobuddy-store-connector-0.2.0.tgz
 ```
 
 Releases: https://github.com/notionhive-tech/risobuddy-node-store-connector/releases
@@ -109,7 +109,7 @@ The full example is in [`example/shop-adapter.ts`](example/shop-adapter.ts).
 
 ### What the connector does for you
 
-- Checks every request's signature (HMAC-SHA256 of the raw body, five-minute clock window, both secrets during a rotation).
+- Checks every request's signature (HMAC-SHA256 of the raw body, five-minute clock window).
 - Refuses unsigned requests on the order routes, and on every route if you set `requireSignature: true`.
 - Validates RisoBuddy's requests and **your adapter's answers** against the contract. An answer with a mistake becomes `500 internal_error` with the field named in your logs, instead of a wrong card in the chat.
 - Drops search results that break the same-variant rule, and the product itself from similar products.
@@ -123,7 +123,7 @@ The full example is in [`example/shop-adapter.ts`](example/shop-adapter.ts).
 
 | Option | Default | |
 | ------ | ------- | - |
-| `secret` | required | The secret from the dashboard. During a rotation, `[newSecret, oldSecret]` |
+| `secret` | required | The secret from the dashboard |
 | `adapter` | required | |
 | `requireSignature` | `false` | Require signed requests on the product routes too |
 | `stockQuantity` | `false` | Send exact stock levels |
@@ -140,13 +140,9 @@ Order answers are remembered in memory by default. With several processes, give 
 
 Rate limits are also per process; put a limit in your proxy if you need a shared one.
 
-## Secret rotation
+## Changing the secret
 
-When you press **New secret** in the dashboard, RisoBuddy keeps using the old secret for 24 hours. Deploy with both, then remove the old one:
-
-```js
-risobuddyMiddleware({ secret: [process.env.RISOBUDDY_SECRET, process.env.RISOBUDDY_PREVIOUS_SECRET], adapter });
-```
+Press **New secret** in the dashboard and put the new value in `RISOBUDDY_SECRET`. For 24 hours RisoBuddy falls back to the old secret when your store refuses the new one, so you have a day to deploy the change.
 
 ## Testing on your machine
 
